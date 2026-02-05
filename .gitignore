@@ -1,0 +1,20 @@
+# 1. Sécurité : Ne jamais envoyer les mots de passe/clés
+.env
+.env.local
+
+# 2. Python : Ne pas envoyer l'environnement virtuel et les caches
+__pycache__/
+*.pyc
+venv/
+env/
+micro/
+.pytest_cache/
+
+# 3. Bases de données : Ne pas envoyer les données locales
+qdrant_db/
+qdrant_rex_db/
+qdrant_storage/
+
+# 4. Système
+.DS_Store
+Thumbs.db

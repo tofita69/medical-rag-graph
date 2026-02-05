@@ -1,0 +1,398 @@
+:root {
+  --bg-color: #0f172a;
+  --panel-bg: #1e293b;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --accent: #3b82f6;
+  --user-msg: #3b82f6;
+  --ai-msg: #334155;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow: hidden; /* Pas de scroll global */
+}
+.app-container {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  background-color: #0f172a;
+  overflow: hidden;
+}
+
+/* --- PARTIE GAUCHE : GRAPHE --- */
+.graph-container {
+  flex: 1; /* Remplit tout l'espace restant */
+  min-width: 0; /* Important pour flexbox */
+  position: relative;
+  height: 100%;
+}
+
+.overlay-header {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: rgba(30, 41, 59, 0.8);
+  padding: 15px;
+  border-radius: 12px;
+  backdrop-filter: blur(5px);
+  z-index: 10;
+  border: 1px solid #334155;
+}
+
+select {
+  background: var(--bg-color);
+  color: white;
+  padding: 8px;
+  border: 1px solid #475569;
+  border-radius: 6px;
+  margin-top: 10px;
+  width: 100%;
+}
+
+/* --- PARTIE DROITE : CHAT --- */
+.sidebar {
+  background-color: var(--panel-bg);
+  border-left: 1px solid #334155;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.chat-header {
+  padding: 20px;
+  border-bottom: 1px solid #334155;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.chat-history {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.message {
+  padding: 12px 16px;
+  border-radius: 12px;
+  max-width: 85%;
+  line-height: 1.6;
+  font-size: 0.9rem;
+}
+
+.message.user {
+  background-color: transparent;
+  color: #f1f5f9;
+}
+
+.message.assistant {
+  background-color: var(--ai-msg);
+  align-self: flex-start;
+  border-bottom-left-radius: 2px;
+}
+
+.input-area {
+  padding: 20px;
+  border-top: 1px solid #334155;
+  display: flex;
+  gap: 10px;
+}
+
+input[type="text"] {
+  flex: 1;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #475569;
+  background: var(--bg-color);
+  color: white;
+  outline: none;
+}
+
+button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  padding: 0 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+button:disabled {
+  background: #475569;
+  cursor: not-allowed;
+}
+/* --- Panneau de Détails Flottant --- */
+.node-details-panel {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  left: auto;
+  background: rgba(30, 41, 59, 0.95);
+  border: 1px solid #475569;
+  border-radius: 8px;
+  width: 250px;
+  z-index: 1000;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  color: white;
+  color: #f1f5f9;
+  animation: slideIn 0.3s ease-out;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 15px;
+  border-bottom: 1px solid #334155;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.panel-header h4 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+.panel-header button {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+}
+
+.panel-header button:hover {
+  color: white;
+}
+
+.panel-content {
+  padding: 15px;
+  font-size: 0.85rem;
+}
+
+.panel-content p {
+  margin: 5px 0;
+  line-height: 1.4;
+}
+
+/* Badges de couleur pour le type */
+.badge {
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+.badge.Patient { background: #3b82f6; color: white; }
+.badge.Condition { background: #ef4444; color: white; }
+.badge.Drug { background: #10b981; color: white; }
+.badge.VitalSign { background: #f59e0b; color: black; }
+.badge.Family { background: #a855f7; color: white; }
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+/* --- Overlay Stats --- */
+.stats-overlay-full {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(5px);
+  z-index: 2000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: fadeIn 0.3s;
+}
+
+.stats-content {
+  background: #1e293b;
+  width: 80%;
+  max-width: 800px;
+  border-radius: 12px;
+  border: 1px solid #475569;
+  padding: 20px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+}
+
+.stats-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #334155;
+  padding-bottom: 10px;
+}
+.stats-header h2 { margin: 0; color: #f1f5f9; }
+.stats-header button { background: none; border: none; color: #94a3b8; cursor: pointer; }
+.stats-header button:hover { color: #fff; }
+
+.charts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.chart-card {
+  background: #0f172a;
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+}
+
+.chart-card h4 {
+  margin-top: 0;
+  color: #94a3b8;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.legend-container {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  background: rgba(15, 23, 42, 0.9);
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid #334155;
+  color: #f1f5f9;
+  z-index: 50;
+  min-width: 150px;
+  backdrop-filter: blur(5px);
+}
+.legend-container h4 { margin: 0 0 10px 0; font-size: 0.9rem; color: #94a3b8; border-bottom: 1px solid #334155; padding-bottom: 5px; }
+.legend-item { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; margin-bottom: 5px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; }
+
+/* --- RESIZER (La poignée) --- */
+.resizer {
+  width: 10px;
+  cursor: col-resize;
+  background-color: #0f172a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-left: 1px solid #334155;
+  border-right: 1px solid #334155;
+  transition: background-color 0.2s;
+  z-index: 50;
+  flex: none;
+}
+
+/* Petite barre visuelle au milieu de la poignée */
+.handle-bar {
+  width: 2px;
+  height: 20px;
+  background-color: #64748b;
+  border-radius: 2px;
+}
+.resizer:hover, .resizer:active {
+  background-color: #3b82f6; /* Bleu quand on survole/clique */
+}
+.resizer:hover .handle-bar {
+  background-color: white;
+}
+
+/* --- PDF VIEWER (Bas Droite, à côté du Chat) --- */
+/* --- PDF VIEWER (COLONNE CENTRALE) --- */
+.pdf-column {
+  /* width est géré par le style inline dans le JSX */
+  height: 100%;
+  background: #1e293b;
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+  /* flex: none est IMPORTANT ici, sinon flexbox essaie de deviner la taille */
+}
+
+.pdf-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 15px;
+  background: #0f172a;
+  border-bottom: 1px solid #334155;
+  color: #f1f5f9;
+  font-weight: bold;
+  height: 50px;
+}
+
+.pdf-header button {
+  background: none;
+  border: none;
+  color: #ef4444;
+  cursor: pointer;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+}
+.pdf-header button:hover { background: rgba(239, 68, 68, 0.1); border-radius: 4px; }
+/* Animation d'ouverture */
+@keyframes slideLeft {
+  from { width: 0; opacity: 0; }
+  to { width: 70%; opacity: 1; }
+}
+
+/* --- CHAT SIDEBAR (COLONNE DROITE) --- */
+.sidebar {
+  width: 350px;
+  flex: none; /* Ne pas grandir */
+  height: 100%;
+  background-color: #0f172a;
+  border-left: 1px solid #334155;
+  display: flex;
+  flex-direction: column;
+}
+/* --- LE MARKDOWN --- */
+
+/* Les titres (ex: **Compte-rendu**) */
+.markdown-content h1, 
+.markdown-content h2, 
+.markdown-content h3 {
+  color: #60a5fa; /* Bleu clair */
+  margin-top: 15px;
+  margin-bottom: 8px;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* Le texte en gras */
+.markdown-content strong {
+  color: #38bdf8; /* Cyan pour faire ressortir les mots clés */
+  font-weight: 700;
+}
+
+/* Les listes à puces */
+.markdown-content ul {
+  padding-left: 20px;
+  margin-bottom: 10px;
+}
+
+.markdown-content li {
+  margin-bottom: 4px;
+  color: #cbd5e1; /* Gris très clair */
+}
+
+/* Les paragraphes */
+.markdown-content p {
+  margin-bottom: 10px;
+}
+
+/* Suppression des marges inutiles */
+.markdown-content *:first-child { margin-top: 0; }
+.markdown-content *:last-child { margin-bottom: 0; }
